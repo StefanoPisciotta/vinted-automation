@@ -1,0 +1,472 @@
+{
+  "version": 1,
+  "generated_at": "2026-06-04T22:59:46",
+  "domain": "www.vinted.it",
+  "source": "browser_drill",
+  "families": {
+    "brand-select-dropdown": {
+      "source": "brand",
+      "labels": [
+        "Brand"
+      ],
+      "selection_type": "single",
+      "has_search": true,
+      "example_options": [
+        "Disney",
+        "Pokémon",
+        "Decathlon",
+        "IKEA",
+        "Hot Wheels",
+        "Bershka",
+        "Harry Potter",
+        "H&M",
+        "Donna",
+        "No Label",
+        "Made In Italy",
+        "United Colors of Benetton"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Bambini > Altri articoli per bambini",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Skort",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Uomo > Vestiti > Costumi da bagno",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Casa > Piccoli elettrodomestici da cucina > Bollitori",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Sport > Ciclismo > Caschi per biciclette",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Puzzle",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo con miniature",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Costumi e vestiti speciali",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-size-single-grid": {
+      "source": "size",
+      "labels": [
+        "Taglia"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "Prematuri, fino a 44 cm",
+        "Neonati, 44 cm",
+        "Fino a 1 mese / 50 cm",
+        "1-3 mesi / 56 cm",
+        "3-6 mesi / 62 cm",
+        "6-9 mesi / 68 cm",
+        "9-12 mesi / 74 cm",
+        "12-18 mesi / 80 cm",
+        "18-24 mesi / 86 cm",
+        "24-36 mesi / 92 cm",
+        "3 anni / 98 cm",
+        "4 anni / 104 cm"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Bambini > Altri articoli per bambini",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Skort",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Uomo > Vestiti > Costumi da bagno",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Costumi e vestiti speciali",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-condition-single-list": {
+      "source": "condition",
+      "labels": [
+        "Condizioni"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "Nuovo con cartellino",
+        "Nuovo senza cartellino",
+        "Ottime",
+        "Buone",
+        "Discrete",
+        "Non del tutto funzionante"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Bambini > Altri articoli per bambini",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Intrattenimento > Riviste",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Skort",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Uomo > Vestiti > Costumi da bagno",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Casa > Piccoli elettrodomestici da cucina > Bollitori",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Sport > Ciclismo > Caschi per biciclette",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Puzzle",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo con miniature",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Cartoline",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Costumi e vestiti speciali",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "color-select-dropdown": {
+      "source": "color",
+      "labels": [
+        "Colori"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "Nero",
+        "Grigio",
+        "Bianco",
+        "Panna",
+        "Beige",
+        "Albicocca",
+        "Arancione",
+        "Corallo",
+        "Rosso",
+        "Borgogna",
+        "Rosa"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Bambini > Altri articoli per bambini",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Skort",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Uomo > Vestiti > Costumi da bagno",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Casa > Piccoli elettrodomestici da cucina > Bollitori",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Sport > Ciclismo > Caschi per biciclette",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo con miniature",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Costumi e vestiti speciali",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-material-multi-list": {
+      "source": "material",
+      "labels": [
+        "Materiale (consigliato)"
+      ],
+      "selection_type": "multi",
+      "has_search": false,
+      "example_options": [
+        "Acciaio",
+        "Acrilico",
+        "Alpaca",
+        "Argento",
+        "Bambù",
+        "Camoscio",
+        "Canvas",
+        "Carta",
+        "Cartone",
+        "Cashmere",
+        "Ceramica",
+        "Chiffon"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Bambini > Altri articoli per bambini",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Skort",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Uomo > Vestiti > Costumi da bagno",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Casa > Piccoli elettrodomestici da cucina > Bollitori",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Sport > Ciclismo > Caschi per biciclette",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Puzzle",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Hobby e collezionismo > Giochi da tavolo con miniature",
+          "is_required": "unknown"
+        },
+        {
+          "breadcrumb": "Donna > Vestiti > Costumi e vestiti speciali",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-computer_operating_system-single-list": {
+      "source": "category-computer_operating_system-single-list",
+      "labels": [
+        "Sistema operativo (consigliato)"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "macOS",
+        "Windows",
+        "Chrome OS",
+        "Linux",
+        "DOS",
+        "Altro",
+        "Nessun sistema operativo"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-computer_storage_capacity-single-list": {
+      "source": "category-computer_storage_capacity-single-list",
+      "labels": [
+        "Capacità di archiviazione"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "8 TB",
+        "6 TB",
+        "4 TB",
+        "3 TB",
+        "2.5 TB",
+        "2 TB",
+        "1.5 TB",
+        "1 TB",
+        "512 GB",
+        "500 GB",
+        "480 GB",
+        "320 GB"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-computer_ram-single-list": {
+      "source": "category-computer_ram-single-list",
+      "labels": [
+        "RAM"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "512 GB",
+        "256 GB",
+        "128 GB",
+        "96 GB",
+        "64 GB",
+        "48 GB",
+        "36 GB",
+        "32 GB",
+        "24 GB",
+        "18 GB",
+        "16 GB",
+        "12 GB"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-computer_cpu_line-single-list_search": {
+      "source": "category-computer_cpu_line-single-list_search",
+      "labels": [
+        "Processore (consigliato)"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "Apple M1",
+        "Apple M1 Pro",
+        "Apple M1 Max",
+        "Apple M2",
+        "Apple M2 Pro",
+        "Apple M2 Max",
+        "Apple M3",
+        "Apple M3 Pro",
+        "Apple M3 Max",
+        "Apple M4",
+        "Apple M4 Pro",
+        "Apple M4 Max"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-laptop_display_size-single-list": {
+      "source": "category-laptop_display_size-single-list",
+      "labels": [
+        "Dimensioni dello schermo (consigliato)"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "18\" (45 cm) o più",
+        "16\"-17.9\" (40-44 cm)",
+        "14\"-15.9\" (35-39 cm)",
+        "12\"-13.9\" (30-34 cm)",
+        "10\"-11.9\" (25-29 cm)",
+        "9.9\" (24 cm) o meno"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-keyboard_layout-single-list": {
+      "source": "category-keyboard_layout-single-list",
+      "labels": [
+        "Layout di tastiera (consigliato)"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "AZERTY",
+        "QWERTY",
+        "QWERTZ",
+        "Altro layout di tastiera"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    },
+    "category-laptop_charger_included-single-list": {
+      "source": "category-laptop_charger_included-single-list",
+      "labels": [
+        "Caricabatterie incluso"
+      ],
+      "selection_type": "single",
+      "has_search": false,
+      "example_options": [
+        "Incluso",
+        "Non incluso"
+      ],
+      "seen_in_categories": [
+        {
+          "breadcrumb": "Elettronica > Computer e accessori > Computer portatili",
+          "is_required": "unknown"
+        }
+      ],
+      "is_required_any": false
+    }
+  },
+  "exotic": [],
+  "stats": {
+    "catalogs_visited": 110,
+    "leaves_sampled": 12,
+    "families": 12,
+    "stopped_reason": "saturated",
+    "source": "browser_drill"
+  }
+}

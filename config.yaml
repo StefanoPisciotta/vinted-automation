@@ -1,0 +1,108 @@
+# ============================================================
+# Vinted Automation - main configuration (non-secret values).
+# Secrets (telegram token, your chat id) go in .env
+# ============================================================
+
+market:
+  # Vinted marketplace this instance sells on.
+  domain: "www.vinted.it"
+  currency: "EUR"
+  currency_symbol: "€"
+  # Language the AI uses to write titles/descriptions and ask questions.
+  language: "Italian"
+
+paths:
+  # Drop ONE SUBFOLDER PER PRODUCT into this folder.
+  # e.g. data/incoming/red_nike_jacket/  with all photos of that product inside.
+  incoming: "data/incoming"
+  processing: "data/processing"
+  done: "data/done"
+  failed: "data/failed"
+
+input:
+  # Where products come from:
+  #   "telegram" -> send the photos straight to the bot (default)
+  #   "folder"   -> drop one subfolder of photos per product into paths.incoming
+  # Both can run together if you set watcher.enabled: true below.
+  mode: "telegram"
+
+telegram:
+  # When you send photos to the bot, it waits this many seconds after the LAST
+  # photo before treating the whole burst as one product. Send all photos of an
+  # item, pause, and it starts; pause again before the next item.
+  batch_debounce_seconds: 4
+
+watcher:
+  # Folder watching is OFF by default now that Telegram is the input.
+  # Set to true if you also want the drop-a-folder workflow.
+  enabled: false
+  # Seconds between scans of the incoming folder (also drives the queue tick).
+  poll_interval_seconds: 15
+  # A folder is considered "ready" only after its contents stop changing
+  # for this many seconds (so we don't grab a half-finished upload).
+  stable_seconds: 20
+  # Accepted image extensions.
+  image_extensions: [".jpg", ".jpeg", ".png", ".webp", ".heic"]
+
+ai:
+  # Path to the Claude Code CLI bundled with the desktop app.
+  # Leave empty to auto-detect the newest version under
+  # %APPDATA%\Claude\claude-code\<version>\claude.exe
+  claude_cli_path: ""
+  # Per-call timeout in seconds for the claude CLI.
+  timeout_seconds: 240
+  # Max photos sent to the model per product (keeps the call fast/cheap).
+  max_images_per_product: 6
+
+pricing:
+  # How many comparable listings to sample from Vinted search.
+  sample_size: 24
+  # Suggested price = median of comparables * this factor (slightly under to sell faster).
+  undercut_factor: 0.95
+  request_timeout_seconds: 20
+
+uploader:
+  # Folder holding the persistent Playwright browser profile (your Vinted login).
+  session_dir: "sessions/vinted"
+  # Run the browser visibly (required for the semi-auto "you click Publish" flow).
+  headless: false
+  # Auto-select the category in the listing form. Click-only (never types into a
+  # search box, never presses Enter), scoped to Vinted's catalog dropdown by
+  # data-testid, and it stops safely on any mismatch (leaving you to finish the
+  # category by hand from where it stopped). The suggested category is also shown
+  # in Telegram. Set to false to disable entirely.
+  autofill_category: true
+  # Max seconds to wait for you to press Publish before giving up.
+  publish_wait_seconds: 600
+
+crawl:
+  # `python run.py crawl-categories` explores Vinted's category tree once and
+  # writes this generated attribute catalog. The uploader loads it to enrich its
+  # dynamic field detection (labels, single/multi, exotic flags). Purely additive:
+  # with no file, the uploader still fills every field it can detect generically.
+  output: "data/catalog_attributes.json"
+  # Stop only after this many consecutive leaves reveal no new field family.
+  # Higher = digs deeper into sub-branches (phones/consoles/cameras) before quitting.
+  saturation_k: 20
+  # Hard caps so the crawl can't run away or hammer Vinted (DataDome). max_minutes
+  # is the real safety limit; keep a single session under ~90 min.
+  max_categories: 200
+  max_minutes: 60
+  # Polite pause between leaf categories, in seconds (gentler on DataDome).
+  pace_seconds: 2
+
+logging:
+  level: "INFO"
+  file: "data/vinted_automation.log"
+
+improve:
+  # Self-improvement mode (started with `python run.py improve`). After each item
+  # is published, an AI agent reviews that item's decision trace + logs and writes
+  # a markdown report you can later hand to a Claude Code agent to fix the source.
+  report_dir: "data/improvements"
+  # Concise "lessons learned" bullets are appended here and auto-injected into the
+  # category/attribute chooser prompts on ALL future runs (see inject_learnings).
+  learnings_file: "data/learnings.md"
+  # Inject the learnings file into the AI chooser prompts (on every run, not just
+  # improve mode) so past corrections actually change behaviour. No-op if empty.
+  inject_learnings: true
