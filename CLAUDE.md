@@ -4,21 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Windows/PowerShell Python app that turns a batch of product photos into a (semi-)published Vinted listing. The seller sends photos to a Telegram bot; the app recognizes the item with AI, asks a few clarifying questions, researches comparable prices, drafts a title/description/price, and — after the seller approves — opens a visible browser with the Vinted listing form pre-filled so the seller manually clicks **Publish**.
+A cross-platform (Windows/Linux/macOS) Python app that turns a batch of product photos into a (semi-)published Vinted listing. The seller sends photos to a Telegram bot; the app recognizes the item with AI, asks a few clarifying questions, researches comparable prices, drafts a title/description/price, and — after the seller approves — opens a visible browser with the Vinted listing form pre-filled so the seller manually clicks **Publish**.
 
 ## Commands
 
-All commands run from the project root in **PowerShell**, with the venv active (`.\.venv\Scripts\Activate.ps1`).
+All commands run from the project root with the venv active (`.\.venv\Scripts\Activate.ps1` on Windows, `source .venv/bin/activate` elsewhere). Linux/macOS also has `make run|check|login|recognize` shortcuts.
 
 ```powershell
 python run.py                              # start the Telegram bot + folder watcher (normal run)
+python run.py improve                      # same, plus a per-item AI review -> data/improvements/ + data/learnings.md
 python run.py check                        # health check: Claude CLI login, Telegram config, Playwright/Chrome
 python run.py vinted-login                 # open a browser to log in to Vinted once (persists session)
 python run.py recognize data\incoming\foo  # test AI recognition on one folder, prints JSON
-python run.py inspect-form                  # dev tool: dump the live new-item form DOM (see below)
+python run.py inspect-form                 # dev tool: dump the live new-item form DOM (see below)
+python run.py crawl-categories [fresh]     # build the category attribute catalog (resumable; `fresh` restarts)
 ```
 
-Setup (one-time): `pip install -r requirements.txt` then `python -m playwright install chrome`. There is **no test suite, linter, or build step** — `python run.py check` is the closest thing to a smoke test, and `recognize` is how you exercise the AI path in isolation.
+Setup (one-time): `pip install -e .` then `python -m playwright install chrome`. `pyproject.toml` is the single source of truth for dependencies — there is no `requirements.txt`. Installing also provides a `vinted-auto` console script equivalent to `python run.py`. There is **no test suite, linter, or build step** — `python run.py check` is the closest thing to a smoke test, and `recognize` is how you exercise the AI path in isolation.
 
 ## Configuration & secrets
 

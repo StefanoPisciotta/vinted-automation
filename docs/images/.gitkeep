@@ -1,0 +1,11 @@
+# Screenshots referenced by README.md go here.
+#
+# Add these three files, then uncomment the image lines in the README's
+# "Screenshots" section and delete the TODO blockquote above them:
+#
+#   telegram-qa.png          Recognition summary + batched questions + your reply
+#   telegram-approval.png    The listing-ready card with the action buttons
+#   vinted-form-filled.png   Chrome on /items/new, pre-filled, before Publish
+#
+# ~900px wide is plenty. Blur or crop anything identifying: bot token,
+# usernames, your Vinted profile name.
