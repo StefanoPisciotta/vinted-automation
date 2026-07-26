@@ -21,8 +21,6 @@ from typing import Any
 
 log = logging.getLogger("ai")
 
-_JSON_BLOCK = re.compile(r"\{.*\}", re.DOTALL)
-
 
 class AIError(RuntimeError):
     pass
@@ -164,15 +162,31 @@ class AIEngine:
         return raw
 
     def _run_json(self, prompt: str, extra_args: list[str] | None = None) -> dict[str, Any]:
-        """Run a prompt expected to return a JSON object; parse it robustly."""
+        """Run a prompt expected to return a JSON object; parse it robustly.
+
+        The model often wraps the object in prose or markdown fences and may add
+        trailing text after it. We decode only the FIRST complete JSON object
+        (via raw_decode, which ignores trailing data) instead of grabbing the
+        widest brace span — a greedy match would include trailing braces and
+        fail with "Extra data".
+        """
         text = self._run(prompt, extra_args=extra_args)
-        match = _JSON_BLOCK.search(text)
-        if not match:
-            raise AIError(f"Model did not return JSON. Got: {text[:300]}")
-        try:
-            return json.loads(match.group(0))
-        except json.JSONDecodeError as exc:
-            raise AIError(f"Could not parse model JSON: {exc}\n{match.group(0)[:300]}")
+        decoder = json.JSONDecoder()
+        last_exc: json.JSONDecodeError | None = None
+        start = text.find("{")
+        while start != -1:
+            try:
+                obj, _ = decoder.raw_decode(text, start)
+            except json.JSONDecodeError as exc:
+                last_exc = exc
+                start = text.find("{", start + 1)
+                continue
+            if isinstance(obj, dict):
+                return obj
+            start = text.find("{", start + 1)
+        if last_exc is not None:
+            raise AIError(f"Could not parse model JSON: {last_exc}\n{text[:300]}")
+        raise AIError(f"Model did not return JSON. Got: {text[:300]}")
 
     # -- high level tasks ---------------------------------------------------
     def recognize(self, image_paths: list[str], user_hint: str = "") -> dict[str, Any]:
@@ -220,9 +234,9 @@ cannot already answer from the photos. Be smart and relevant:
   when you can't read them from the photos — e.g. SIZE/Taglia for clothing & shoes,
   the platform/model for games & electronics, the material if unclear. These feed
   the listing's dropdown fields, so getting them now avoids a half-filled form.
-- Do NOT ask generic boilerplate. In particular do NOT ask about smoke/pets
-  unless the item is clothing/textile worn on the body where odour truly matters
-  (never for things like furniture, electronics, foam cushions, accessories).
+- Do NOT ask generic boilerplate. NEVER ask whether the item comes from a
+  smoke-free or pet-free home — the operator considers this question useless and
+  it must not be asked for ANY item type.
 - Skip anything already obvious from the photos. Fewer, sharper questions are
   better than padding to a fixed count."""
         result = self._run_json(prompt)
@@ -333,7 +347,9 @@ Rules:
 - Choose the single option that best matches what we know about THIS item for the "{field_label}" field.
 - For a condition field, map the item's known condition to the closest option.
 - For brand, pick the exact brand if it is in the list; otherwise "".
-- For a SIZE/Taglia field with NO explicit numeric measurement in what we know: if an "adjustable/Regolabile/One size/Taglia unica" option exists, prefer it over guessing a number. Only pick a numeric size when a real measurement was provided.
+- For a SIZE/Taglia field: if the seller stated a standard size — a letter size (XS/S/M/L/XL/XXL/…) or a standard numeric size (EU shoe size, jeans waist, etc.) — and that size is among the options, PICK it. A stated size MUST be filled, never left manual. Body measurements in cm (shoulders/length/collar) are NOT the size value — do not let them push you toward a "NN cm" option; use the stated letter/number size instead.
+- Only when NO size was stated at all: if an "adjustable/Regolabile/One size/Taglia unica" option exists prefer it; otherwise return "" rather than guessing a number.
+- For a COLOUR/Colori field: when the item is PATTERNED (plaid/check, striped, floral, camo, or any multi-coloured print), pick "Multi" if that option exists, unless one single colour clearly dominates the whole garment. For a solid-colour item, pick the dominant colour.
 - For a MATERIAL/Materiale field: pick the SINGLE most specific material. Do NOT add a second option the first already implies (e.g. "Canvas" already implies "Cotone"; "Denim" implies "Cotone"). If some materials were already chosen (see "already_selected"), only add another when it is genuinely distinct and clearly present — otherwise return "".
 - Treat duplicate option labels as one choice (a UI artifact); pick the first occurrence.
 - If we don't have the information, or nothing clearly fits, return "" (the human will complete it). Do NOT guess."""

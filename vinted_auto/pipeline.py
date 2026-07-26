@@ -373,6 +373,7 @@ class Pipeline:
             category_set = summary.get("category_set", False)
             filled = summary.get("filled", [])
             manual = summary.get("manual", [])
+            notes = summary.get("notes", [])
             lines = ["📋 <b>Dettagli</b>:"]
             if not category_set:
                 lines.append("⚠️ <b>Categoria NON impostata</b> — scegli la categoria a mano "
@@ -381,6 +382,8 @@ class Pipeline:
                 lines.append(f"✅ Compilati: {md(', '.join(filled))}")
             if manual:
                 lines.append(f"✋ Da completare a mano: {md(', '.join(manual))}")
+            for note in notes:
+                lines.append(f"⚠️ {md(note)}")
             if category_set and not filled and not manual:
                 lines.append("✅ Categoria impostata; nessun altro campo per questa categoria.")
             lines.append("Controlla e premi <b>Pubblica</b>.")
@@ -546,6 +549,8 @@ class Pipeline:
         lines.append(f"- **Category set by automation:** {summary.get('category_set', False)}")
         lines.append(f"- **Auto-filled:** {', '.join(summary.get('filled', [])) or '—'}")
         lines.append(f"- **Left manual:** {', '.join(summary.get('manual', [])) or '—'}")
+        if summary.get("notes"):
+            lines.append(f"- **Notes:** {'; '.join(summary.get('notes', []))}")
         lines.append(f"- **Title:** {product.title}")
         lines.append(f"- **Condition:** {product.condition}")
         lines.append(f"- **Price:** {product.suggested_price}")

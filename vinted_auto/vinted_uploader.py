@@ -81,6 +81,10 @@ class VintedUploader:
         # Per-attempt decision trace for self-improvement mode (reset each
         # create_listing). Records what the AI saw and chose at every step.
         self._trace: list[dict] = []
+        # Per-attempt operator notes (reset each create_listing): things worth
+        # flagging to the human that aren't a plain filled/manual field — e.g. a
+        # real brand name that returned zero catalogue matches.
+        self._notes: list[str] = []
 
     def _trace_add(self, record: dict) -> None:
         """Append one decision record to the per-attempt trace. Best-effort:
@@ -862,9 +866,10 @@ class VintedUploader:
         "trace": list, "summary": dict}. `trace`/`summary` feed self-improvement
         mode (what the AI saw and chose at each step); see _trace_add.
         """
-        # Reset the per-attempt decision trace (one product at a time, so no
-        # concurrency on this attribute — see BUSY_STAGES gating in the pipeline).
+        # Reset the per-attempt decision trace + operator notes (one product at a
+        # time, so no concurrency — see BUSY_STAGES gating in the pipeline).
         self._trace = []
+        self._notes = []
         with sync_playwright() as pw:
             ctx = self._launch(pw, headless=self.headless, height=1000)
             page = ctx.pages[0] if ctx.pages else ctx.new_page()
@@ -894,6 +899,7 @@ class VintedUploader:
                     "category_set": category_set,
                     "filled": filled,
                     "manual": manual_fields,
+                    "notes": list(self._notes),
                 }
                 if on_filled is not None:
                     _try(lambda: on_filled(summary), "notify form filled")
@@ -1340,6 +1346,13 @@ class VintedUploader:
         # Brand: if no real brand was chosen (none to search, or none matched),
         # explicitly select "Annuncio senza brand" rather than leaving it manual.
         if fam["source"] == "brand" and not choice:
+            # We only searched when a real brand name was known (`query`). If that
+            # returned zero catalogue matches, the brand may genuinely exist on
+            # Vinted under a spelling our search missed — flag it to the operator
+            # instead of silently burying a real label as "no brand".
+            if query:
+                log.info("Brand %r returned no catalogue match; flagging to operator", query)
+                self._notes.append(f"Brand «{query}» non trovato in catalogo — verifica/aggiungilo a mano")
             ok = self._select_no_brand(page)
             trace("Annuncio senza brand" if ok else "", "no_brand" if ok else "manual")
             return ok
